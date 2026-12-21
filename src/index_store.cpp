@@ -45,7 +45,6 @@ IndexStore::IndexStore(const std::filesystem::path& directory) {
     }
 }
 
-// Здесь, а не в заголовке: тут тип faiss::Index уже полный.
 IndexStore::~IndexStore() = default;
 
 const std::vector<Document>& IndexStore::documents() const {

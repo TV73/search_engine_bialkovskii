@@ -11,8 +11,7 @@
 
 namespace {
 
-void fillDictionary(SpellChecker& checker, const Tokenizer& tokenizer,
-                    const std::vector<Document>& documents) {
+void fillDictionary(SpellChecker& checker, const Tokenizer& tokenizer, const std::vector<Document>& documents) {
     for (const auto& document : documents) {
         for (const auto& word : tokenizer.tokenize(document.content)) {
             checker.addWord(word);

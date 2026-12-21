@@ -13,7 +13,7 @@ struct CliOptions {
     std::string query;
     bool hasQuery = false;
     bool help = false;
-    std::size_t topK = std::numeric_limits<std::size_t>::max();  // все
+    std::size_t topK = std::numeric_limits<std::size_t>::max();  // все as base
 };
 
 class CLI {

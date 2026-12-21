@@ -3,10 +3,8 @@
 #include <algorithm>
 #include <unordered_set>
 
-SearchEngine::SearchEngine(const std::vector<Document>& documents,
-                           const Tokenizer& tokenizer,
-                           const SpellChecker& spellChecker)
-    : documents_(documents), tokenizer_(tokenizer), spellChecker_(spellChecker) {}
+SearchEngine::SearchEngine(const std::vector<Document>& documents, const Tokenizer& tokenizer,
+                           const SpellChecker& spellChecker): documents_(documents), tokenizer_(tokenizer), spellChecker_(spellChecker) {}
 
 ProcessedQuery SearchEngine::processQuery(const std::string& query) const {
     ProcessedQuery processed;
@@ -31,8 +29,7 @@ ProcessedQuery SearchEngine::processQuery(const std::string& query) const {
     return processed;
 }
 
-SearchResult SearchEngine::analyze(const Document& document,
-                                   const std::vector<std::string>& tokens) const { //токены запросовские
+SearchResult SearchEngine::analyze(const Document& document, const std::vector<std::string>& tokens) const { //токены запросовские
     const auto words = tokenizer_.tokenize(document.content);
 
     SearchResult result;
@@ -59,8 +56,7 @@ SearchOutcome SearchEngine::search(const std::string& query, std::size_t topK) c
         }
     }
 
-    std::stable_sort(outcome.results.begin(), outcome.results.end(),
-                     [](const SearchResult& a, const SearchResult& b) {
+    std::stable_sort(outcome.results.begin(), outcome.results.end(), [](const SearchResult& a, const SearchResult& b) {
                          return a.score > b.score;
                      }); //stable для детерминированности
 

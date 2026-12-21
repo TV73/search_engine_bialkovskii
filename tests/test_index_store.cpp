@@ -5,7 +5,6 @@
 #include <filesystem>
 
 int main() {
-    // Индекс создаётся скриптом make_index.py
     const auto root = std::filesystem::path(__FILE__).parent_path().parent_path();
     const IndexStore store(root / "data" / "index");
     assert(store.documents().size() == 2);

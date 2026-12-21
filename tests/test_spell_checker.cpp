@@ -10,6 +10,6 @@ int main() {
 
     assert(checker.contains("milk"));
     assert(checker.suggest("milk") == "milk");
-    assert(checker.suggest("milc") == "milk");  // побеждает более частое
-    assert(checker.suggest("kitten").empty());  // расстояние 3
+    assert(checker.suggest("milc") == "milk");
+    assert(checker.suggest("kitten").empty());
 }

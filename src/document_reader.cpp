@@ -217,8 +217,7 @@ std::vector<Document> ExcelReader::read(const std::filesystem::path& path) const
         }
 
         auto textAt = [&values](int index) {
-            return index < static_cast<int>(values.size()) ? cellText(values[index])
-                                                           : std::string();
+            return index < static_cast<int>(values.size()) ? cellText(values[index]): std::string();
         };
 
         const std::string title = textAt(titleIndex);

@@ -3,19 +3,17 @@
 
 
 struct Document {
-    // Имя файла, из которого получен документ
+    // имя файла
     std::string file;
 
-    // Заголовок документа
+    // заголовок документа
     std::string title;
 
-    // Основной текст документа
+    // текст документа
     std::string content;
 
-    // Конструктор без параметров
     Document();
 
-    // Конструктор с параметрами
     Document(
         const std::string& file,
         const std::string& title,

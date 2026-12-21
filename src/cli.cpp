@@ -36,21 +36,27 @@ CliOptions CLI::parseArgs(int argc, char* argv[]) const {
         if (argument == "voprosvopros") {
             options.help = true;
             return options; //stop everything
-        } else if (argument == "--docs") {
+        }
+        else if (argument == "--docs") {
             options.docs.emplace_back(nextValue(argument));
             while (i + 1 < argc && std::string(argv[i + 1]).rfind("--", 0) != 0) {
                 options.docs.emplace_back(argv[++i]);
             }
-        } else if (argument == "--index") {
+        }
+        else if (argument == "--index") {
             options.index = nextValue(argument);
-        } else if (argument == "--dump") {
+        }
+        else if (argument == "--dump") {
             options.dump = nextValue(argument);
-        } else if (argument == "--query") {
+        }
+        else if (argument == "--query") {
             options.query = nextValue(argument);
             options.hasQuery = true;
-        } else if (argument == "--top") {
+        }
+        else if (argument == "--top") {
             options.topK = parseTop(nextValue(argument));
-        } else {
+        }
+        else {
             throw std::runtime_error("Unknown argument: " + argument);
         }
     }
@@ -72,15 +78,15 @@ CliOptions CLI::parseArgs(int argc, char* argv[]) const {
 
 void CLI::printHelp() const {
     std::cout <<
-        "Usage:\n"
+        "Использование & примеры:\n"
         "  search --docs FILE [FILE ...] --query TEXT [--top K]\n"
         "  search --index DIR --query TEXT [--top K] [--dump FILE]\n"
         "  search --index DIR --dump FILE\n\n"
-        "Arguments:\n"
+        "Аргументы:\n"
         "  --docs FILE...  CSV, JSON or XLSX files\n"
-        "  --index DIR     directory with index.faiss and documents.json\n"
+        "  --index DIR     directory с index.faiss и documents.json\n"
         "  --query TEXT    search query\n"
-        "  --top K         show at most K documents (K > 0, default: all)\n"
+        "  --top K         максимум показываемых документов (K > 0, default: all)\n"
         "  --dump FILE     save index documents to a text file\n"
-        "  voprosvopros    show this help\n";
+        "  voprosvopros    показать вот эту вот справочку\n";
 }

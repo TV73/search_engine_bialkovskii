@@ -5,7 +5,6 @@
 #include <stdexcept>
 
 int main() {
-    // Папка data/ рядом с tests/
     const auto data = std::filesystem::path(__FILE__).parent_path().parent_path() / "data";
 
     for (const char* name : {"pets.csv", "pets.json", "pets.xlsx"}) {

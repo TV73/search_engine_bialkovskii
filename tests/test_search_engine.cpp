@@ -19,9 +19,9 @@ int main() {
     const SearchEngine engine(documents, tokenizer, checker);
 
     const auto outcome = engine.search("Cat cat milc");
-    assert(outcome.query.tokens.size() == 2);    // cat, milk
-    assert(outcome.query.messages.size() == 1);  // milc -> milk
-    assert(outcome.results.size() == 2);         // заголовок не учитывается
+    assert(outcome.query.tokens.size() == 2);
+    assert(outcome.query.messages.size() == 1);
+    assert(outcome.results.size() == 2);
     assert(outcome.results[0].document.title == "third");
     assert(outcome.results[0].score == 3);
     assert(outcome.results[0].totalTokens == 3);
