@@ -32,7 +32,7 @@ void ResultPrinter::print(const ProcessedQuery& query,
             : 100.0 * result.score / result.totalTokens;
 
         out << "total: " << result.score << " of " << result.totalTokens
-            << "tokens (" << std::fixed << std::setprecision(2) << percent << "%)\n";
+            << " tokens (" << std::fixed << std::setprecision(2) << percent << "%)\n";
 
         if (result.similarity) {
             out << "similarity: " << std::setprecision(4) << *result.similarity << '\n';
