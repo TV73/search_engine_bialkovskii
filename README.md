@@ -1,6 +1,6 @@
 search-engine
 
-Консольный поисковик по документам. Читает документы из файлов .json, .csv, .xlsx, находит самые релевантные запросу и показывает статистику по словам запроса. Умеет также искать по эмбеддингу запроса.
+Консольный поисковик по документам. Читает документы из файлов .json, .csv, .xlsx, находит самые релевантные запросу и показывает статистику по словам запроса. Умеет также искать по эмбеддингу запроса (~~bagofwords via hash).
 
 - Сборка
 
@@ -65,7 +65,7 @@ ctest --test-dir build-debug --output-on-failure
  - Как добавить новый формат?
 
 В include/document_reader.hpp объявить класс <FormatReader>Reader, наследник DocumentReader, с методом read.
-В src/document_reader.cpp собственно реализовать read: он читает файл и возвращает std::vector<Document> (у каждого документа заполнены путь к файлу, title и content). При проблемах с файлом бросать std::runtime_error для consistency.
+В src/document_reader.cpp собственно реализовать куфаук & read: он читает файл и возвращает std::vector<Document> (у каждого документа заполнены путь к файлу, title и content). При проблемах с файлом бросать std::runtime_error для consistency.
 В функции chooseyourReader (src/document_reader.cpp) добавить ветку if для нового расширения, возвращающую std::make_unique<<FormatReader>Reader>().
 
 Код поиска, спеллчекера и вывода менять не нужно.
@@ -77,3 +77,22 @@ ctest --test-dir build-debug --output-on-failure
 Установить зависимости: pip install faiss-cpu numpy.
 Запустить скрипт из корня репозитория: python3 make_index.py.
 Скрипт читает data/pets.json, строит вектор для каждого документа по правилу из задания (токены, признаки слов и триграмм, хэш FNV-1a, L2-нормировка) и записывает в data/index/ два файла: index.faiss (векторы с id) и documents.json (поля id, file, title, content).
+
+- Проверка с нуля
+cd /tmp
+rm -rf search-engine-check
+git clone https://github.com/TV73/search_engine_bialkovskii.git search-engine-check
+cd search-engine-check
+
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j4
+./build/apps/search --docs data/pets.csv data/pets.json data/pets.xlsx --query "cat milk" --top 2
+./build/apps/search --index data/index --query "cat" --top 3
+./build/apps/search --help
+
+cmake -S . -B build-debug -DCMAKE_BUILD_TYPE=Debug
+cmake --build build-debug -j4
+ctest --test-dir build-debug --output-on-failure
+
+cd ~/projects/search-engine
+pwd
